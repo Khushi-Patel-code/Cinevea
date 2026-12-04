@@ -1,74 +1,41 @@
-# Cinevea
+# Cinevea 🎬
 
-Cinevea is a voice- and text-assisted movie booking website built for our SOFE4850 User Experience Design project at Ontario Tech University.
+Cinevea is a movie booking website where users can speak to a guide, type a message or use the on-screen controls. We built it for our SOFE4850 User Experience Design project at Ontario Tech University.
 
-We wanted users to have more than one way to book a movie. They can speak to the movie guide, type a message or use the booking controls. These options share the same booking details, so users can switch between them as they go.
+The idea was to make the booking process easier to follow, especially for people who find using a keyboard or mouse difficult. Users can switch between voice, text and buttons without starting over.
 
-**Live website: [cinevea.vercel.app](https://cinevea.vercel.app)**
+**Try it live: [cinevea.vercel.app](https://cinevea.vercel.app)**
 
-## What you can do
+![Cinevea booking screen showing movie choices, booking progress and the hands-free assistant](docs/images/booking-interface.jpg)
 
-- Create an account and sign in.
-- Choose a location, movie, date, showtime, ticket categories and seats.
-- Search locations and movies, filter movies by genre and switch between grid, list and carousel views.
-- Use the assistant through typed messages, microphone dictation or hands-free voice.
-- See the recognised speech and read the assistant’s replies on screen.
-- Preview available voices, adjust reading speed and change the recognition language.
-- Pause listening, mute spoken replies and change earlier booking choices.
-- Select seats using the seat map or row list, or ask for seats together.
-- Review the booking and choose a payment method before confirming.
-- Print or save a separate QR ticket for each seat.
-- Switch between dark and light appearance.
+## What it does
 
-## Booking flow
+- Account creation and sign-in through Supabase.
+- Seven booking steps: location, movie, date, time, tickets, seats and review.
+- Search, genre filters and grid, list or carousel views.
+- A movie guide with typed messages, microphone dictation and hands-free voice.
+- Visible transcripts, spoken replies and voice preview.
+- Adjustable voice, reading speed, recognition language and pause before sending.
+- Seat map, row list and suggestions for seats together.
+- Changes to earlier choices and a final review before confirmation.
+- A separate QR ticket for each seat, ready to print or save as PDF.
+- Dark and light themes, labelled controls and keyboard navigation.
 
-1. Location
-2. Movie
-3. Date
-4. Time
-5. Tickets
-6. Seats
-7. Review
+## Using the guide 🎙️
 
-The confirmation screen appears after the booking is saved. Users can review their choices before confirming and correct earlier selections through the available controls or assistant commands.
+The **microphone** turns speech into a draft. Users can check it, edit it and send it.
 
-## Voice interaction
+**Hands-free mode** sends the response after a pause. The guide replies and listens again. Users can pause listening or mute spoken replies at any time.
 
-The guide has two voice input options:
+Voice settings open separately from the conversation. A UK English female voice is preferred when available, but the voice list depends on the browser and device.
 
-- **Dictation:** the microphone creates a text draft that can be checked and edited before sending.
-- **Hands-free:** the assistant sends the recognised response after a pause, replies and then listens again.
+The current guide uses browser speech recognition and speech synthesis, with local rules for booking commands. **No AI API key is needed.** It is not an unrestricted conversational AI.
 
-Open the guide’s settings to preview a voice, choose a reading speed, change the recognition language or adjust the pause before sending. A UK English female voice is preferred when the browser provides one. Available voices vary between browsers and devices.
+## Run locally 💻
 
-The current frontend uses browser speech recognition and speech synthesis. Booking commands are handled by local, state-aware rules. It does not need an OpenAI key and does not use a generative AI model for the active booking conversation.
+You need **Node.js 22.12 or newer**, npm and a configured Supabase project.
 
-Use a recent desktop version of Chrome for the voice walkthrough. Allow microphone access when prompted and use localhost or an HTTPS address. The browser’s recognition service may need an internet connection.
-
-## Accessibility and user control
-
-The interface provides text alternatives to voice, visible listening feedback, labelled controls and keyboard navigation. The seat row list offers an alternative to the visual map. Spoken replies remain available as text, and users can pause or mute the guide.
-
-These features aim to support different interaction needs, including people who find using a keyboard or mouse difficult. They do not replace testing with users who have a range of accessibility needs.
-
-## Built with
-
-| Part | Technology |
-| --- | --- |
-| Interface | React 18 and TypeScript |
-| Development and build | Vite |
-| Styling | CSS and Tailwind CSS |
-| Icons | Lucide React |
-| Authentication and database | Supabase Auth and PostgreSQL |
-| Speech input and output | Browser Web Speech APIs |
-| Ticket QR codes | qrcode.react |
-| Hosting | Vercel |
-
-## Run locally
-
-You need Node.js 22.12 or newer, npm and access to a configured Supabase project.
-
-### 1. Clone the repository
+### 1. Clone and install
 
 ```bash
 git clone https://github.com/Khushi-Patel-code/Cinevea.git
@@ -76,91 +43,90 @@ cd Cinevea
 npm ci
 ```
 
-### 2. Add the environment variables
+### 2. Add your Supabase settings
 
-Create a file called `.env.local` in the project root, next to `package.json`:
+Create `.env.local` next to `package.json`:
 
 ```dotenv
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_ANON_KEY=your_supabase_publishable_or_anon_key
 ```
 
-Use the URL and public client key for the Supabase project you are connecting to. For the existing team database, ask the project owner for these values. A new Supabase project also needs the database schema and catalogue data; adding the two variables alone will not recreate that setup.
+For the existing team database, get these values from the project owner. A new Supabase project also needs the database migrations and catalogue data.
 
-Never put a Supabase service-role key or a private API key in a frontend environment variable. Environment files are ignored by Git.
+Keep environment files out of Git. Never use a Supabase service-role key or private API key in frontend variables.
 
-### 3. Start the website
+### 3. Start the app
 
 ```bash
 npm run dev
 ```
 
-Open the local address printed in the terminal. Restart the development server after changing environment variables.
+Open the address shown in the terminal. Restart the server if you change the environment variables.
 
-## Supabase setup
+For voice input, use a recent desktop version of Chrome and allow microphone access. Open the app through localhost or HTTPS. Browser speech recognition may need an internet connection.
 
-Supabase handles authentication, catalogue records, seat holds and saved bookings. Database migrations are in [supabase/migrations](supabase/migrations).
+If replies are silent, check the guide’s mute control and your device output, then try **Preview voice** in settings.
 
-For a new database, review the migrations and apply them in filename order using your normal Supabase migration process. Some historical migrations contain data changes, so do not rerun the full history manually against an existing team database. You will also need suitable location, movie and showtime records.
+## Database setup
 
-The migration [20261124000000_release_own_hold.sql](supabase/migrations/20261124000000_release_own_hold.sql) adds the function used to release a user’s temporary seat hold when revising a booking. Check that it is applied before testing changes from the review step.
+Supabase provides authentication, movie and showtime records, seat holds and saved bookings.
 
-The existing catalogue import source is in [supabase/functions/sync-omdb](supabase/functions/sync-omdb). It uses a curated title list and generates local showtimes. These are not official cinema schedules.
+The SQL files are in [supabase/migrations](supabase/migrations). For a new project, review and apply them in filename order, then provide the catalogue data. Some historical migrations change data, so do not manually rerun the full history against an existing database.
 
-The `chat` and `transcribe` Edge Function sources are retained in the repository, but the current frontend does not call them. They are not required for browser-based voice booking.
+Before testing edits from the review step, check that [20261124000000_release_own_hold.sql](supabase/migrations/20261124000000_release_own_hold.sql) has been applied. It adds the function used to release the user’s temporary seat hold.
 
-## Useful commands
+The catalogue import in `supabase/functions/sync-omdb` uses a curated title list and generates local showtimes. It does not provide official cinema schedules. The `chat` and `transcribe` function sources remain in the repository, but are not called by the current frontend.
+
+## Built with
+
+React 18, TypeScript, Vite, CSS, Tailwind CSS, Lucide React, Supabase and qrcode.react. The website is hosted on Vercel.
+
+## Commands
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run typecheck` | Check TypeScript types |
+| `npm run dev` | Start locally |
+| `npm run typecheck` | Check TypeScript |
 | `npm run lint` | Run ESLint |
-| `npm test` | Run the automated test suite |
-| `npm run build` | Build the website into `dist` |
-| `npm run preview` | Preview the production build locally |
+| `npm test` | Run automated tests |
+| `npm run build` | Create the production build in `dist` |
+| `npm run preview` | Preview the build locally |
 
-The automated tests use mocked browser and backend behaviour. Microphone playback, recognition and live database operations should also be checked on the device used for the demonstration.
+The tests use browser and backend mocks. Voice playback, recognition and live bookings also need to be checked on a real device.
 
-## Main files
+## Finding your way around the code
 
-| File or folder | Purpose |
+| File or folder | What it handles |
 | --- | --- |
-| `src/App.tsx` | Booking state, catalogue loading, assistant actions and saving |
-| `src/components/booking/BookingViews.tsx` | Main booking screens |
-| `src/components/booking/MovieTicket.tsx` | Seat-specific tickets and QR codes |
-| `src/components/VoiceInput.tsx` | Message composer and dictation |
-| `src/components/HandsFreeVoice.tsx` | Hands-free interaction controls |
-| `src/components/GuideSettingsDialog.tsx` | Voice settings dialog |
-| `src/lib/conversation.ts` | Booking command interpretation |
-| `src/lib/movieConversation.ts` | Catalogue-based movie suggestions |
-| `src/lib/speech.ts` | Browser speech recognition and playback |
-| `src/lib/voiceConversation.ts` | Hands-free session and turn-taking logic |
-| `src/hooks/useAuth.tsx` | Authentication state |
-| `src/lib/supabase.ts` | Supabase client configuration |
-| `src/cinema.css` | Cinema styling, tickets and print rules |
-| `src/polish.css` and `src/light.css` | Layout refinements and light component styling |
-| `supabase/migrations` | Database schema and booking functions |
-| `tests` | Automated checks and backend mocks |
+| `src/App.tsx` | Booking state, catalogue loading and assistant actions |
+| `src/components/booking/BookingViews.tsx` | Booking screens |
+| `src/components/booking/MovieTicket.tsx` | Tickets and QR codes |
+| `src/components/VoiceInput.tsx` | Text composer and dictation |
+| `src/components/HandsFreeVoice.tsx` | Hands-free controls |
+| `src/lib/conversation.ts` | Booking command rules |
+| `src/lib/speech.ts` | Speech recognition and playback |
+| `src/lib/voiceConversation.ts` | Voice sessions and turn-taking |
+| `src/hooks/useAuth.tsx` | Authentication |
+| `src/cinema.css` | Ticket and print styles |
+| `src/polish.css` and `src/light.css` | Layout and theme refinements |
+| `supabase/migrations` | Database changes and booking functions |
+| `tests` | Automated checks |
 
-Styles are loaded in the order shown in `src/main.tsx`. Later stylesheets can override earlier rules.
+Check `src/main.tsx` for stylesheet order when editing styles. Later files can override earlier rules.
 
-## Deployment
+## Deploying
 
-Cinevea is hosted on [Vercel](https://cinevea.vercel.app).
+Import the repository into Vercel as a **Vite** project:
 
-For another deployment, import this repository as a Vite project. Set the build command to `npm run build`, the output directory to `dist`, and add the two Supabase environment variables in the hosting settings. Deploy again after changing build-time environment variables.
+- Build command: `npm run build`
+- Output directory: `dist`
+- Environment variables: the two Supabase values listed above
 
-If you use email confirmation or redirect-based authentication, the Supabase project owner should also check the site URL and allowed redirect URLs for the deployment.
+Redeploy after changing environment variables. If using email confirmation or redirect-based sign-in, check the site URL and allowed redirect URLs in Supabase too.
 
-## Current scope and next steps
+## Project scope
 
-Cinevea is a university booking prototype. Payment is a method selection; no money is charged. The QR codes identify prototype booking records and are not valid for cinema admission.
+This is a university prototype. Payment is a method choice only; no money is charged. QR tickets identify prototype bookings and are not valid for cinema entry.
 
-Speech recognition depends on the browser, microphone and environment. The assistant supports booking commands rather than unrestricted conversation or web searches.
-
-Our next priorities are clearer seat suggestions, a better seat preview and an official cinema data source. A context-aware AI assistant could support more natural requests in a future version.
-
-## Project context
-
-Developed for SOFE4850 User Experience Design at Ontario Tech University. The project focuses on clear guidance, feedback, error recovery and flexible interaction throughout a complete movie booking task.
+Next, we would like to explain seat suggestions more clearly, improve the seat preview and connect an official cinema data source. A context-aware AI assistant is another possible extension.
