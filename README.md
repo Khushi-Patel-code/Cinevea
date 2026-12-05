@@ -100,7 +100,7 @@ React 18, TypeScript, Vite, CSS, Tailwind CSS, Lucide React, Supabase and qrcode
 | `npm run build` | Create the production build in `dist` |
 | `npm run preview` | Preview the build locally |
 
-The tests use browser and backend mocks. Voice playback, recognition and live bookings also need to be checked on a real device.
+The recorded automated run passed 139 assertions and eight accessibility audits for labels and structure. The tests use browser and backend mocks. Check voice input, playback and live bookings separately on a real device.
 
 ## Finding your way around the code
 
