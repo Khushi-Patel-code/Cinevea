@@ -145,6 +145,6 @@ Next, we would like to explain seat suggestions more clearly, improve the seat p
 Ontario Tech University  
 Section 001 | CRN 43527
 
-- Khushi Patel
-- Harsh Patel
-- Pranav Ashok Chaudhari
+- Khushi Patel - 100940709
+- Harsh Patel - 100933394
+- Pranav Ashok Chaudhari - 100862999
