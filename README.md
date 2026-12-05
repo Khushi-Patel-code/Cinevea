@@ -1,6 +1,6 @@
 # Cinevea 🎬
 
-Cinevea is a movie booking website where users can speak to a guide, type a message or use the on-screen controls. We built it for our SOFE4850 User Experience Design project at Ontario Tech University.
+Cinevea is a movie booking website where users can speak to a guide, type a message or use the on-screen controls.
 
 The idea was to make the booking process easier to follow, especially for people who find using a keyboard or mouse difficult. Users can switch between voice, text and buttons without starting over.
 
@@ -134,3 +134,12 @@ Redeploy after changing environment variables. If using email confirmation or re
 This is a university prototype. Payment is a method choice only; no money is charged. QR tickets identify prototype bookings and are not valid for cinema entry.
 
 Next, we would like to explain seat suggestions more clearly, improve the seat preview and connect an official cinema data source. A context-aware AI assistant is another possible extension.
+
+## Project team
+
+**SOFE 4850U — User Experience Design**  
+Ontario Tech University · Group 15 · Section 001 · CRN 43527
+
+- Khushi Patel
+- Harsh Patel
+- Pranav Ashok Chaudhari
