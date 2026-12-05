@@ -1,5 +1,5 @@
 # SOFE 4850U | User Experience Design
-## Group 15
+> Group 15
 
 ## Cinevea 🎬
 
