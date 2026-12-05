@@ -1,7 +1,7 @@
-# Cinevea 🎬
+# SOFE 4850U | User Experience Design
+### Group 15
 
-**SOFE 4850U | User Experience Design**  
-**Group 15**
+## Cinevea 🎬
 
 Cinevea is a movie booking website where users can speak to a guide, type a message or use the on-screen controls.
 
