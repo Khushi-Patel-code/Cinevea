@@ -48,7 +48,7 @@ export class SpeechController {
   private loadVoices() {
     if (this.synth) {
       this.voices = this.synth.getVoices();
-      // Apply the requested UK default once; subsequent explicit choices remain saved.
+      // Set the preferred UK voice once, then keep the user's selection.
       const uk=this.voices.find(v=>/^en[-_]GB$/i.test(v.lang)&&/google.*female/i.test(v.name));
       try { if(uk && !localStorage.getItem("cinevea-uk-default-v1")){localStorage.setItem("cinevea-voice-uri",uk.voiceURI);localStorage.setItem("cinevea-uk-default-v1","true");} } catch { /* Ranking still prefers UK female without storage. */ }
     }

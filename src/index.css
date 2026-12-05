@@ -1502,7 +1502,7 @@ a {
   }
 }
 
-/* Cinema edition: midnight, violet light, and a paper admission ticket. */
+/* Cinema colours and ticket styles. */
 :root {
   --bg: #160b0c;
   --surface: #211416;
@@ -1957,7 +1957,7 @@ a {
   }
 }
 
-/* Marquee edition: sampled reference colours, drawn in code rather than stock imagery. */
+/* Marquee colours. */
 :root {
   --bg: #140d11;
   --surface: #24171d;

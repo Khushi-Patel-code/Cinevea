@@ -1,3 +1,5 @@
-# Browser-only voice edition
+# Voice setup
 
-No AI API key is required. Recognition uses the browser speech service; replies use installed browser/OS voices. The active frontend no longer calls the optional transcription or chat server endpoints. Authentication, catalogue, holds and bookings still require the original Supabase project. See START-HERE.md for run instructions and voice settings.
+Cinevea uses browser speech recognition for input and browser voices for replies. Open the guide in desktop Chrome, allow microphone access, and use **Preview voice** to check playback. No AI API key is needed.
+
+See the [README](README.md) for the Supabase settings and local setup.

@@ -1,4 +1,4 @@
-/* Presentation polish. Ticket and print rules intentionally left in cinema.css. */
+/* Booking layout and theme styles. Ticket and print rules are in cinema.css. */
 :root {--bg:#080d17;--surface:#0f1827;--raised:#182337;--line:#5c6c81;--muted:#bec9d8;--text:#f5f7fb;--seat:#17253a;--seat-border:#9fb4d0}
 html[data-theme="light"]{--bg:#f4f1eb;--surface:#fffdfa;--raised:#ece7df;--line:#69717b;--muted:#454d59;--text:#18202c;--seat:#eae6df;--seat-border:#58616d;--accent:#efac35;--ink:#18202c;--focus:#a6350b}
 html[data-mono="true"]{--bg:#111;--surface:#202020;--raised:#303030;--line:#aaa;--muted:#ddd;--text:#fff;--seat:#303030;--seat-border:#ddd}
@@ -38,7 +38,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 input[type="checkbox"],input[type="radio"]{accent-color:var(--action)}
 @media(max-width:760px){.site-header{padding:12px 18px}.booking-shell{padding:16px 14px}.booking-panel{padding:18px}.auth-page{padding:20px}.auth-display{right:20px;top:20px}.auth-layout{grid-template-columns:1fr;gap:28px;padding:50px 0 30px;min-height:auto}.auth-story{padding:0}.auth-story h1{font-size:2.1rem;max-width:330px}.auth-card{padding:24px}.auth-page:before{background-size:auto 100%;background-position:left bottom;opacity:.35}.heading-with-action{align-items:flex-start}.catalog-actions{flex-direction:column;align-items:flex-end;gap:0}.assistant-panel{right:10px;bottom:83px;width:calc(100vw - 20px);height:min(650px,calc(100dvh - 105px))}.display-popover{right:0}.header-tools{gap:4px}.catalog-toolbar .filter-fields{flex-direction:column}.voice-settings-extra{grid-template-columns:1fr}.guide-settings-dialog{max-height:85dvh}}
 @media(prefers-reduced-motion:reduce){.auth-page:before{animation:none}}
-/* Final layout corrections, preserving the working voice engine. */
+/* Booking panel spacing and controls. */
 .view-grid .movie-grid{grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),230px));justify-content:start}
 .view-grid .movie-card{width:100%;max-width:230px;min-width:0}
 .view-grid .movie-card>img,.view-grid .movie-card .poster-placeholder{aspect-ratio:2/3;object-fit:cover;height:auto;width:100%}

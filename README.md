@@ -80,7 +80,7 @@ After applying the schema to a new database, add at least one location, theatre,
 
 The team used the [OMDb import function](supabase/functions/sync-omdb/index.ts) to populate a demo catalogue. It reads `OMDB_API_KEY` and Supabase service credentials in the server environment and generates sample showtimes. Use it only in an admin-controlled environment. The public frontend needs only the two Supabase values above.
 
-The browser guide uses local booking rules and the browser's speech services. The repository keeps the earlier `chat` and `transcribe` function sources for reference.
+The browser guide uses local booking rules and the browser's speech services. The `chat` and `transcribe` Edge Functions are outside the browser booking flow.
 
 ## Built with
 

@@ -1,18 +1,12 @@
-# Eight minute presentation runbook
+# Cinevea demo
 
-Keep prepared speaking to 3–4 minutes and reserve 4–5 minutes for the actual website. Rehearse with spoken replies and transitions included.
+Open [Cinevea](https://cinevea.vercel.app/) in desktop Chrome and sign in. Check microphone access, speaker output and the available screenings before you start.
 
-Beforehand: run the final build in Chrome; sign in; apply the single hold-release migration; choose a real available screening and seats. Test the microphone and speakers. Start with Browser speech unless server transcription has passed your own live checks. Capture real screenshots for the PPT and keep a real screen recording as backup.
+1. Show the theme toggle and choose a location.
+2. Open the guide. Preview a voice and show the reading speed setting.
+3. Start hands-free mode and choose a movie, date and showtime. Point out the listening indicator and the transcript.
+4. Demonstrate a correction by typing a different supported location at the movie step. Choose a screening from the refreshed list.
+5. Choose tickets and seats. Show the seat map or row list and how the interface responds if the number of seats does not match the ticket count.
+6. Review the details and payment choice, then confirm. Show the QR ticket for each seat and the print option.
 
-1. Show light/dark briefly and return to the preferred mode. Choose location view and search for a valid city. Do not spend the demo cycling every setting.
-2. Open the guide. Say `Hi`. Ask for an action or comedy recommendation after the catalogue has loaded. Describe this as catalogue recommendations, not online web search.
-3. Give an unsupported location (for example Atlantis) before setting a valid location, or an unsupported answer at the appropriate step. Show the explanation and recovery.
-4. Select a real movie/date/time. Point out the movie context and the seven booking steps: Location, Movie, Date, Time, Tickets, Seats, Review.
-5. Dictate `two adults and one student`. Let the spoken reply finish. Check three tickets. Choose three actually available seats and check quantities remain unchanged.
-6. For a second recovery: demonstrate editing a recognised draft before Send, or at Review say `confirm looking` and show spoken clarification, then use the exact confirmation when ready. If dictation is accurate, describe draft editing as a controlled correction example.
-7. Review, edit tickets/seats, choose available seats again and review. Verify the earlier hold was released. If migration is not available, avoid presenting the five-minute hold limit as fixed.
-8. Choose payment, confirm explicitly and show one ticket per seat. Demonstrate the print-layout choice without spending time on printer setup. No money is processed and the ticket is not valid for real admission.
-
-If recognition fails, retry once and continue by typing. If the network fails, explain the error and use a genuine rehearsal recording. Do not show generated concept images as a live working screen.
-
-Usability testing is still required with at least three users. Add only actual tasks, observations, difficulties and improvements to the empty slide.
+If speech recognition misses a reply, retry or continue by typing. Payment selection and QR tickets are for the prototype.
