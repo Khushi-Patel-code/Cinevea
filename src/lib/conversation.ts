@@ -1,7 +1,6 @@
 // Conversation engine for Cinevea.
-// Catalog conversation can use the chat Edge Function. Ticket, seat and
-// confirmation stages use local, state-aware rules so free-form replies
-// cannot silently overwrite quantities. Other stages retain the AI fallback.
+// The browser guide interprets booking commands using the current booking step.
+// Explicit ticket changes prevent seat requests from overwriting quantities.
 
 import {
   type Movie,

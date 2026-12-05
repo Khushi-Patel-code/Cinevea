@@ -1013,7 +1013,7 @@ function BookingApp() {
     if (step) editStep(step);
   }, [booking.step, editStep]);
 
-  /** Carries out an assistant action, validating it against the live UI state so a bad model reply can't corrupt the booking. */
+  /** Checks the assistant action against the current booking state before applying it. */
   const choosePayment = useCallback(
     (method: "venue" | "card_demo") => {
       setBooking((state) => ({ ...state, paymentMethod: method }));
@@ -1392,7 +1392,7 @@ function BookingApp() {
                 "Say yes, start over to clear your choices, or keep my booking to continue.",
               );
             } else if (action?.type === "confirm_booking") {
-              // Confirmation feedback comes from the save result, never from an AI prediction.
+              // Show confirmation after the booking save succeeds.
             } else if (action?.type === "select_seats") {
               // runAssistantAction already announces the specific selected seat numbers and preference
             } else if (action?.type === "view_alternative") {

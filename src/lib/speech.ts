@@ -16,7 +16,7 @@ type RecognitionCallbacks = {
   onStart?: () => void;
 };
 
-// Lazily detect the browser's SpeechRecognition constructor once
+// Look up the browser's speech recognition constructor when needed.
 function getSpeechRecognitionCtor(): any | null {
   if (typeof window === "undefined") return null;
   return (

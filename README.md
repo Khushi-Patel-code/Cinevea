@@ -29,9 +29,9 @@ The **microphone** turns speech into a draft. Users can check it, edit it and se
 
 Voice settings open separately from the conversation. A UK English female voice is preferred when available, but the voice list depends on the browser and device.
 
-The current guide uses browser speech recognition and speech synthesis, with local rules for booking commands. **No AI API key is needed.** It is not an unrestricted conversational AI.
+The current guide uses browser speech recognition and speech synthesis, with local rules for booking commands. **No AI API key is needed.**
 
-## Run locally 💻
+## Run locally
 
 You need **Node.js 22.12 or newer**, npm and a configured Supabase project.
 
@@ -45,7 +45,7 @@ npm ci
 
 ### 2. Add your Supabase settings
 
-Create `.env.local` next to `package.json`:
+Copy [`.env.example`](.env.example) to `.env.local` next to `package.json` and replace both placeholders:
 
 ```dotenv
 VITE_SUPABASE_URL=your_supabase_project_url
@@ -62,7 +62,7 @@ Keep environment files out of Git. Never use a Supabase service-role key or priv
 npm run dev
 ```
 
-Open the address shown in the terminal. Restart the server if you change the environment variables.
+Open the address shown in the terminal, then sign in or create an account. If your Supabase project requires email confirmation, verify your email before signing in. Restart the server if you change the environment variables.
 
 For voice input, use a recent desktop version of Chrome and allow microphone access. Open the app through localhost or HTTPS. Browser speech recognition may need an internet connection.
 
@@ -76,7 +76,11 @@ The SQL files are in [supabase/migrations](supabase/migrations). For a new proje
 
 Before testing edits from the review step, check that [20261124000000_release_own_hold.sql](supabase/migrations/20261124000000_release_own_hold.sql) has been applied. It adds the function used to release the user’s temporary seat hold.
 
-The catalogue import in `supabase/functions/sync-omdb` uses a curated title list and generates local showtimes. It does not provide official cinema schedules. The `chat` and `transcribe` function sources remain in the repository, but are not called by the current frontend.
+After applying the schema to a new database, add at least one location, theatre, auditorium and movie, then link them through a future showtime. Populate `showtime_seats` for that showtime so users can select and reserve seats. A database with the schema alone has no screenings to book.
+
+The team used the [OMDb import function](supabase/functions/sync-omdb/index.ts) to populate a demo catalogue. It reads `OMDB_API_KEY` and Supabase service credentials in the server environment and generates sample showtimes. Use it only in an admin-controlled environment. The public frontend needs only the two Supabase values above.
+
+The browser guide uses local booking rules and the browser's speech services. The repository keeps the earlier `chat` and `transcribe` function sources for reference.
 
 ## Built with
 
